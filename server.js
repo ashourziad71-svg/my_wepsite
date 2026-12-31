@@ -8,7 +8,9 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@2026';
 const DATA_FILE = path.join(__dirname, 'data', 'employees.json');
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // --- storage helpers -------------------------------------------------
 
